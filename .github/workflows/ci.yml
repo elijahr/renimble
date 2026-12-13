@@ -60,10 +60,20 @@ jobs:
         run: nimble check
 
       - name: Test
-        run: |
-          nimble test
+        run: nimble test
+        continue-on-error: ${{ matrix.nim-version == 'devel' }}
 
       - name: Build Binary
         run: |
           nim c -d:release --opt:speed -o:bin/renimble src/renimble.nim
           ./bin/renimble --version
+
+      - name: Nimony 3.0 Compatibility Check
+        if: ${{ matrix.nim-version == 'devel' }}
+        continue-on-error: true
+        run: |
+          if command -v nimony >/dev/null 2>&1; then
+            nimony check src/renimble.nim
+          else
+            nim check --experimental:strictFuncs --experimental:strictDefs src/renimble.nim
+          fi
