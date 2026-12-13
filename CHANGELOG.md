@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Updated Polyform project template from `v0.2.2` to `v0.8.1`, adding bounded per-suite test execution (`runSuite` + portable `scripts/bounded_run.nim`), fast bundled unit test runner (`just test-fast`), cross-workspace compiler caching (`config.nims` with `-ffile-prefix-map` and `ccache`), Nimony compatibility check (`just check-nimony` and CI step), branch protection scripts/rulesets (`.github/rulesets/main-protection.json`, `scripts/protect_repo.py`), and onboarding provenance tooling (`scripts/onboard.py`).
+
 ## [0.1.2] - 2026-10-31
 
 ### Security
